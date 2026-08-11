@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jamolbek</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #02030a;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* YULDUZLAR */
+.stars,
+.stars::before,
+.stars::after {
+    position: fixed;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+}
+
+.stars {
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(1px 1px at 70% 20%, white, transparent),
+        radial-gradient(2px 2px at 40% 80%, white, transparent),
+        radial-gradient(1px 1px at 90% 70%, white, transparent),
+        radial-gradient(2px 2px at 10% 90%, white, transparent),
+        radial-gradient(1px 1px at 55% 50%, white, transparent),
+        radial-gradient(2px 2px at 80% 40%, white, transparent);
+    background-size: 250px 250px;
+    animation: moveStars 30s linear infinite;
+}
+
+.stars::before {
+    background-image:
+        radial-gradient(1px 1px at 15% 60%, white, transparent),
+        radial-gradient(2px 2px at 65% 75%, white, transparent),
+        radial-gradient(1px 1px at 85% 15%, white, transparent);
+    background-size: 180px 180px;
+    animation: moveStars 50s linear infinite;
+}
+
+@keyframes moveStars {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-250px);
+    }
+}
+
+/* ASOSIY KARTA */
+.container {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 500px;
+
+    margin: auto;
+    margin-top: 10vh;
+
+    padding: 40px 25px;
+
+    text-align: center;
+
+    background: rgba(15, 15, 30, 0.65);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 30px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 0 50px rgba(80, 70, 255, 0.15);
+}
+
+.profile {
+    width: 100px;
+    height: 100px;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 42px;
+
+    background: linear-gradient(135deg, #7c3cff, #00d9ff);
+
+    box-shadow:
+        0 0 30px rgba(80,100,255,0.6);
+}
+
+h1 {
+    margin: 20px 0 5px;
+    font-size: 42px;
+
+    background: linear-gradient(90deg,#fff,#9ca3ff,#fff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+/* SOCIAL TUGMALAR */
+
+.social {
+    display: block;
+
+    margin: 14px 0;
+    padding: 16px;
+
+    border-radius: 16px;
+
+    color: white;
+    text-decoration: none;
+
+    background: rgba(255,255,255,0.07);
+
+    border: 1px solid rgba(255,255,255,0.1);
+
+    transition: 0.3s;
+}
+
+.social:hover {
+    transform: translateY(-3px) scale(1.02);
+
+    background: rgba(255,255,255,0.13);
+
+    box-shadow: 0 0 25px rgba(100,100,255,0.25);
+}
+
+/* MUSIQA */
+
+.music {
+    margin-top: 25px;
+
+    padding: 14px;
+
+    border-radius: 15px;
+
+    background: rgba(255,255,255,0.06);
+}
+
+button {
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 12px;
+
+    color: white;
+
+    background: linear-gradient(135deg,#6d28d9,#2563eb);
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 20px rgba(80,80,255,0.3);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.small {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+    <div class="profile">J</div>
+
+    <h1>Jamolbek</h1>
+
+    <div class="subtitle">
+        Welcome to my digital space ✦
+    </div>
+
+    <a class="social" href="https://t.me/rf_lf">
+        ✈️ Telegram
+    </a>
+
+    <a class="social" href="https://instagram.com/oxunvj">
+        📸 Instagram
+    </a>
+
+    <a class="social" href="https://discord.com/users/jamolbek890">
+        🎮 Discord
+    </a>
+
+    <div class="music">
+
+        <button onclick="toggleMusic()" id="musicButton">
+            ▶ Play music
+        </button>
+
+        <div class="small">
+            VAPORCHROME
+        </div>
+
+    </div>
+
+</div>
+
+<audio id="music" loop>
+    <source src="VAPORCHROME.m4a" type="audio/mp4">
+</audio>
+
+<script>
+
+const music = document.getElementById("music");
+const button = document.getElementById("musicButton");
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play();
+
+        button.innerHTML = "⏸ Pause music";
+
+    } else {
+
+        music.pause();
+
+        button.innerHTML = "▶ Play music";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
